@@ -1,29 +1,30 @@
 
 package kh.edu.istad.b02m2restapi.controller;
 
-import kh.edu.istad.b02m2restapi.Repository.UserRepositry;
 import kh.edu.istad.b02m2restapi.model.User;
-import kh.edu.istad.b02m2restapi.service.UserService;
+import kh.edu.istad.b02m2restapi.Repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/users")
 @RequiredArgsConstructor
 public class UserController {
-    private final UserRepositry userRepositry;
+
+    private final UserRepository userRepository;
+
+    // Create User
     @PostMapping
-    public String create(@RequestBody User user) {
-
-        user.setId(UUID.randomUUID());
+    public User create(@RequestBody User user) {
         user.setIsActive(true);
-
-        userRepositry.insert(user);
-
-        return "User created successfully!";
+        return userRepository.save(user);
     }
 
+    // Get all Users
+    @GetMapping
+    public List<User> findAll() {
+        return userRepository.findAll();
+    }
 }
